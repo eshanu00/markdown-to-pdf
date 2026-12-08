@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" type="image/svg" href="/web/assets/favicon.svg" />
+    <title>Markdown to PDF</title>
+    <link rel="stylesheet" href="/web/css/styles.css">
+</head>
+<body>
+    <header class="topbar">
+        <div>
+            <p class="eyebrow">Document tools</p>
+            <h1>Markdown to PDF</h1>
+        </div>
+        <button id="exampleButton" class="button button-secondary" type="button">Load example</button>
+    </header>
+
+    <main class="workspace">
+        <aside class="settings" aria-label="PDF settings">
+            <div class="settings-heading">
+                <h2>PDF settings</h2>
+                <button id="resetSettingsButton" class="button button-secondary button-reset" type="button">
+                    Reset
+                </button>
+            </div>
+
+            <label for="filename">File Name</label>
+            <input id="filename" type="text" value="document">
+
+            <label for="documentTitle">Document title</label>
+            <input id="documentTitle" type="text" value="document" maxlength="200">
+
+            <label for="pageSize">Page size</label>
+            <select id="pageSize">
+                <option>A4</option>
+                <option>Letter</option>
+                <option>Legal</option>
+                <option value="Custom">Custom</option>
+            </select>
+
+            <div id="customPageSizeFields" class="conditional-fields" hidden>
+                <label for="customPageWidth">Custom width</label>
+                <input id="customPageWidth" type="number" min="1" max="2000" step="0.1" value="210">
+                <label for="customPageHeight">Custom height</label>
+                <input id="customPageHeight" type="number" min="1" max="2000" step="0.1" value="297">
+                <label for="customPageUnit">Custom size unit</label>
+                <select id="customPageUnit">
+                    <option value="mm">Millimeters (mm)</option>
+                    <option value="in">Inches (in)</option>
+                </select>
+            </div>
+
+            <label for="orientation">Orientation</label>
+            <select id="orientation">
+                <option value="portrait">Portrait</option>
+                <option value="landscape">Landscape</option>
+            </select>
+
+            <label for="margin">Margins</label>
+            <select id="margin">
+                <option>10mm</option>
+                <option>15mm</option>
+                <option selected>20mm</option>
+                <option>25mm</option>
+                <option>30mm</option>
+            </select>
+
+            <label for="footerText">Footer text</label>
+            <input id="footerText" type="text" maxlength="200" placeholder="Optional footer text">
+
+            <label for="footerPageNumber">Footer page numbers</label>
+            <select id="footerPageNumber">
+                <option value="none">None</option>
+                <option value="page">Page X</option>
+                <option value="page-of-pages" selected>Page X of Y</option>
+            </select>
+
+            <label for="footerAlignment">Footer alignment</label>
+            <select id="footerAlignment">
+                <option value="left">Left</option>
+                <option value="center">Center</option>
+                <option value="right" selected>Right</option>
+            </select>
+
+            <label for="watermarkType">Watermark</label>
+            <select id="watermarkType">
+                <option value="none">None</option>
+                <option value="text">Text</option>
+                <option value="image">Image</option>
+            </select>
+
+            <div id="watermarkTextField" class="conditional-fields" hidden>
+                <label for="watermarkText">Watermark text</label>
+                <input id="watermarkText" type="text" maxlength="200" placeholder="e.g. CONFIDENTIAL">
+            </div>
+
+            <div id="watermarkImageField" class="conditional-fields" hidden>
+                <label for="watermarkImage">Watermark image</label>
+                <input id="watermarkImage" type="file" accept="image/png,image/jpeg,image/gif,image/webp">
+                <small>PNG, JPEG, GIF, or WebP; maximum 5 MB.</small>
+            </div>
+
+            <label for="fontSize">Font size: <output id="fontSizeOutput">12</output>px</label>
+            <input id="fontSize" type="range" min="9" max="18" value="12">
+
+            <label for="accent">Accent color</label>
+            <input id="accent" type="color" value="#1e3a8a">
+
+            <div class="upload-panel">
+                <div class="upload-panel-heading">
+                    <span class="upload-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M7 3.75h7l4.25 4.5v12H7z"></path>
+                            <path d="M14 3.75v4.5h4.25M9.5 12h6M9.5 15.5h6"></path>
+                        </svg>
+                    </span>
+                    <span class="upload-copy">
+                        <label for="fileInput">Upload Markdown file</label>
+                        <small>Accepts .md, .markdown, and .txt</small>
+                    </span>
+                </div>
+                <input id="fileInput" type="file" accept=".md,.markdown,.txt,text/markdown,text/plain">
+            </div>
+
+            <div class="upload-panel">
+                <div class="upload-panel-heading">
+                    <span class="upload-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3.75" y="4.75" width="16.5" height="14.5" rx="2"></rect>
+                            <circle cx="9" cy="9.5" r="1.5"></circle>
+                            <path d="m5 17 4.5-4.5 3 3 2.5-2.5 4 4"></path>
+                        </svg>
+                    </span>
+                    <span class="upload-copy">
+                        <label for="imageInput">Upload images</label>
+                        <small>PNG, JPEG, GIF, or WebP</small>
+                    </span>
+                </div>
+                <input id="imageInput" type="file" accept="image/png,image/jpeg,image/gif,image/webp" multiple>
+                <small class="upload-privacy-note">Images are sent for processing but are not saved by this app.</small>
+            </div>
+
+            <button id="convertButton" class="button button-primary" type="button">
+                Convert to PDF
+            </button>
+            <button id="previewPdfButton" class="button button-secondary" type="button">
+                Preview PDF
+            </button>
+            <p id="status" class="status" role="status" aria-live="polite"></p>
+        </aside>
+
+        <section class="editor-column" aria-label="Markdown editor">
+            <div class="section-heading">
+                <h2>Markdown</h2>
+                <span id="characterCount">0 characters</span>
+            </div>
+            <textarea id="markdown" spellcheck="true" aria-label="Markdown content"></textarea>
+        </section>
+
+        <section class="preview-column" aria-label="Markdown preview">
+            <div class="section-heading">
+                <h2>Preview</h2>
+                <span id="previewStatus">Ready</span>
+            </div>
+            <article id="preview" class="preview">
+                <p class="preview-placeholder">Start typing or upload a Markdown file.</p>
+            </article>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>{{ footer_text }}</p>
+    </footer>
+
+    <dialog id="replaceExampleDialog" class="replace-dialog" aria-labelledby="replaceExampleTitle">
+        <form method="dialog" class="replace-dialog-card">
+            <h2 id="replaceExampleTitle">Replace current Markdown?</h2>
+            <p>Loading the example will replace the Markdown you edited or uploaded.</p>
+            <div class="replace-dialog-actions">
+                <button class="button button-secondary" value="cancel">Cancel</button>
+                <button id="confirmLoadExample" class="button button-primary" value="confirm">Load example</button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog id="pdfPreviewDialog" class="pdf-preview-dialog" aria-labelledby="pdfPreviewTitle">
+        <div class="pdf-preview-card">
+            <div class="pdf-preview-header">
+                <h2 id="pdfPreviewTitle">PDF preview - page 1</h2>
+                <button id="closePdfPreview" class="button button-secondary" type="button">Close</button>
+            </div>
+            <iframe id="pdfPreviewFrame" title="First page PDF preview"></iframe>
+        </div>
+    </dialog>
+
+    <script src="/web/js/default-settings.js"></script>
+    <script src="/web/js/script.js"></script>
+</body>
+</html>

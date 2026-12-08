@@ -1,0 +1,31 @@
+[Unit]
+Description=Markdown to PDF web application
+After=network.target
+
+[Service]
+Type=simple
+User=markdown-pdf
+Group=markdown-pdf
+WorkingDirectory=/opt/markdown-to-pdf
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/opt/markdown-to-pdf/.venv/bin/gunicorn --workers 2 --bind 127.0.0.1:8000 --timeout 120 --access-logfile - --error-logfile - wsgi:application
+
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+KillSignal=SIGTERM
+
+UMask=0027
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+
+[Install]
+WantedBy=multi-user.target

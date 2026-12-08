@@ -1,0 +1,7 @@
+Flask
+Markdown
+WeasyPrint
+Pygments
+gunicorn
+Pillow
+pypdf
