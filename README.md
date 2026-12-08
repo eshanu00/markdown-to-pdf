@@ -1,5 +1,7 @@
 # Markdown to PDF Converter
 
+![Markdown to PDF application screenshot](Images/Screenshot.png)
+
 Installation and deployment instructions only. For application instructions,
 see the [User Guide](web/assets/user-guide.md); this same guide is loaded as the web
 app's default example.

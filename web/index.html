@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="icon" type="image/svg" href="/web/assets/favicon.svg" />
     <title>Markdown to PDF</title>
-    <link rel="stylesheet" href="/web/css/styles.css">
+    <link id="themeStylesheet" rel="stylesheet" href="/web/css/light.css">
 </head>
 <body>
     <header class="topbar">
@@ -13,7 +13,17 @@
             <p class="eyebrow">Document tools</p>
             <h1>Markdown to PDF</h1>
         </div>
-        <button id="exampleButton" class="button button-secondary" type="button">Load example</button>
+        <div class="topbar-actions">
+            <button id="exampleButton" class="button button-secondary" type="button">Load example</button>
+            <label class="theme-switch" title="Toggle color theme">
+                <input id="themeToggleInput" class="theme-switch-input" type="checkbox" aria-label="Dark mode">
+                <span class="theme-switch-track" aria-hidden="true">
+                    <span class="theme-switch-moon">☾</span>
+                    <span class="theme-switch-sun">☀</span>
+                    <span class="theme-switch-thumb"></span>
+                </span>
+            </label>
+        </div>
     </header>
 
     <main class="workspace">

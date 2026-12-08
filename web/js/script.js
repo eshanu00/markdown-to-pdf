@@ -11,6 +11,10 @@ const pdfPreviewDialog = document.querySelector("#pdfPreviewDialog");
 const pdfPreviewFrame = document.querySelector("#pdfPreviewFrame");
 const closePdfPreview = document.querySelector("#closePdfPreview");
 const resetSettingsButton = document.querySelector("#resetSettingsButton");
+const themeStylesheet = document.querySelector("#themeStylesheet");
+const themeToggleInput = document.querySelector("#themeToggleInput");
+const systemThemePreference = window.matchMedia("(prefers-color-scheme: dark)");
+const themeStorageKey = "markdown-to-pdf-theme";
 const defaultSettings = window.DEFAULT_SETTINGS;
 const documentTitleInput = document.querySelector("#documentTitle");
 const pageSize = document.querySelector("#pageSize");
@@ -200,6 +204,25 @@ document.querySelector("#exampleButton").addEventListener("click", () => {
     } else {
         confirmAndLoadExample();
     }
+});
+
+function applyTheme(isDark) {
+    const theme = isDark ? "dark" : "light";
+    themeStylesheet.href = `/web/css/${theme}.css`;
+    themeToggleInput.checked = isDark;
+}
+
+const savedTheme = localStorage.getItem(themeStorageKey);
+let hasManualThemeChoice = savedTheme === "dark" || savedTheme === "light";
+applyTheme(hasManualThemeChoice ? savedTheme === "dark" : systemThemePreference.matches);
+systemThemePreference.addEventListener("change", (event) => {
+    if (!hasManualThemeChoice) applyTheme(event.matches);
+});
+themeToggleInput.addEventListener("change", () => {
+    hasManualThemeChoice = true;
+    const theme = themeToggleInput.checked ? "dark" : "light";
+    applyTheme(themeToggleInput.checked);
+    localStorage.setItem(themeStorageKey, theme);
 });
 
 confirmLoadExample.addEventListener("click", () => {

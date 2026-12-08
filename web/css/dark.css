@@ -1,0 +1,32 @@
+@import url("./styles.css");
+
+:root {
+    color-scheme: dark;
+    --navy: #93c5fd;
+    --blue: #60a5fa;
+    --slate-900: #e2e8f0;
+    --slate-700: #cbd5e1;
+    --slate-500: #94a3b8;
+    --slate-200: #334155;
+    --slate-100: #1e293b;
+    --surface: #0f172a;
+    --body-background: #020617;
+    --switch-track-background: #73c0fc;
+    --switch-track-checked-background: #183153;
+    --switch-thumb-background: #f8fafc;
+    --switch-moon-color: #183153;
+    --switch-sun-color: #ffd43b;
+    --file-background: #1e293b;
+    --file-button-background: #1e3a5f;
+    --upload-hover-border: #3b82f6;
+    --upload-hover-shadow: 0 4px 12px rgba(37, 99, 235, 0.18);
+    --upload-icon-background: #1e293b;
+    --button-secondary-background: #1e293b;
+    --button-primary-text: #ffffff;
+    --status-error: #fca5a5;
+    --status-success: #86efac;
+    --dialog-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    --dialog-backdrop: rgba(2, 6, 23, 0.75);
+    --preview-accent: #60a5fa;
+    --preview-pre-background: #020617;
+}
